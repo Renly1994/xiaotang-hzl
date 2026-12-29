@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN" data-community>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="application-version" content="4.1.0">
+<meta name="description" content="一款 Windows 桌面手撕日历。翻页看节气，圈下宜忌，记住农历生日，还能用自家宠物的照片做年历。">
+<title>画中历 · 桌面手撕日历</title>
+<link rel="icon" href="../desktop/icon.png">
+<link rel="stylesheet" href="folio.css">
+</head>
+<body data-view="0">
+<div id="room">
+<canvas id="ground" aria-hidden="true"></canvas>
+<div id="book">
+  <header id="handle" data-cursor="grab">
+    <div class="brand"><i>曆</i>画中历</div>
+    <button id="caption" title="查看当日物候"></button>
+    <div class="controls">
+      <button id="about" aria-expanded="false" title="关于画中历 · 版本与感谢墙">关于</button>
+      <button id="motion" type="button" aria-pressed="true">动效</button>
+      <button id="sound" title="声音 · M" aria-label="声音"></button>
+      <button id="settings" title="设置与备份" aria-label="设置与备份"></button>
+      <button id="compact" title="收回桌面台历 · C" aria-label="收回桌面台历"></button>
+      <button id="pin" class="native" title="置顶" aria-label="置顶"></button>
+      <i class="native"></i>
+      <button id="minimize" class="native" title="最小化" aria-label="最小化"></button>
+      <button id="close" class="native" title="关闭" aria-label="关闭"></button>
+    </div>
+  </header>
+  <footer>
+    <button id="previous" title="前一日 · ←">前一日</button><button id="today" title="今天 · Home">今日</button>
+    <button id="next" title="撕下一页 · →">后一日</button>
+    <button id="photoSwap" hidden></button>
+    <span></span><button id="studio">照相馆</button><button id="picker">月历</button><button id="terms">节气</button>
+    <button id="chronicle">通书</button><button id="print">存日签</button>
+  </footer>
+</div>
+<div id="widget">
+  <nav id="rail" data-cursor="grab">
+    <button id="thisDay" title="回到今日">今日</button>
+    <b id="year">画中历</b>
+    <button id="more" title="历册目录" aria-expanded="false">目录</button>
+    <button id="proofCancel">取消</button>
+    <button id="proofBack">返回相馆</button>
+    <button id="proofApply">应用</button>
+  </nav>
+  <aside id="pop" hidden>
+   <div id="mainPop">
+    <button id="expand">展开全卷</button>
+    <button id="miniStudio">照相馆</button><button id="miniSwap" hidden></button>
+    <button id="dock" class="native">贴边收起</button>
+    <button id="chooseMark" class="native">收起样式</button>
+    <button id="seeMonth">查阅月历</button><button id="seeTerm">节令物候</button>
+    <button id="effects">关闭动效</button><button id="mute">静音</button><button id="download">保存日签</button>
+    <button id="miniSettings">设置与备份</button><button id="miniAbout">关于与支持</button>
+   </div>
+  </aside>
+</div>
+<section id="leaf">
+  <div id="daily">
+    <canvas id="face" width="1100" height="1540"></canvas>
+    <button id="month" title="查阅月历" aria-label="查阅月历"></button>
+    <button id="date"><span id="number"></span></button>
+    <button id="sexagenary" title="通书详解" aria-label="通书详解"></button>
+    <button id="phenology" title="当日物候" aria-label="当日物候"></button>
+    <div id="rules" aria-label="宜忌圈选"></div>
+    <div id="branches"></div>
+    <button id="moon" title="月相" aria-label="月相"></button>
+    <button id="direction" title="财神方位" aria-label="财神方位"></button>
+    <button id="clash" title="冲煞" aria-label="冲煞"></button>
+    <button id="restore" title="回贴上一页" aria-label="回贴上一页"></button>
+    <button id="notes" title="一日一记 · N" aria-label="一日一记"></button>
+    <button id="peel" title="点击撕下，或捏住纸角向上撕" data-cursor="tear" aria-label="撕下一页">
+      <svg viewBox="0 0 44 46" aria-hidden="true">
+        <defs><linearGradient id="curl" x1="30%" y1="24%" x2="74%" y2="70%"><stop stop-color="#b79970"/><stop offset=".62" stop-color="#fff9e6"/><stop offset="1" stop-color="#b69764"/></linearGradient></defs>
+        <path d="M0 46 Q33 40 44 0 V46Z" fill="#ddcba4"/>
+        <path d="M0 46 Q18 43 18 24 Q38 23 44 0 Q37 38 0 46Z" fill="url(#curl)" stroke="#a3895e" stroke-width=".66"/>
+      </svg>
+    </button>
+  </div>
+  <section id="sheet" hidden></section>
+</section>
+<button id="painting" aria-label="换一幅画" data-cursor="point"><canvas id="scene" aria-hidden="true"></canvas></button>
+<section id="aboutSpread" aria-label="关于与支持" hidden></section>
+<canvas id="air" aria-hidden="true"></canvas>
+<div id="notice" role="status"></div>
+<section id="guard" role="dialog" aria-modal="true" aria-labelledby="question" hidden></section>
+</div>
+<div id="tongue" role="img" aria-label="展开日历" hidden></div>
+<script src="../src/calendar-engine.js"></script>
+<script src="customs.js"></script>
+<script src="daybook.js"></script>
+<script src="library.js"></script>
+<script src="storage.js"></script>
+<script src="../src/audio-engine.js"></script>
+<script src="woodcut.js"></script>
+<script src="cursors.js"></script>
+<script src="dials.js"></script>
+<script src="press.js"></script>
+<script src="seasons.js"></script>
+<script src="stories.js"></script>
+<script src="vignette.js"></script>
+<script src="portrait-year.js"></script>
+<script src="pet-layers.js"></script>
+<script src="silk.js"></script>
+<script src="photo-guide.js"></script>
+<script src="photo-book.js"></script>
+<script src="portrait.js"></script>
+<script src="tear.js"></script>
+<script src="edge-marks.js"></script>
+<script src="about.js"></script>
+<script src="glyphs.js"></script>
+<script src="pages.js"></script>
+<script src="almanac.js"></script>
+</body>
+</html>

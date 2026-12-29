@@ -1,0 +1,34 @@
+#pragma code_page(65001)
+#include <winres.h>
+
+1 ICON "icon.ico"
+2 RCDATA "page.html"
+WEBVIEW2_LICENSE RCDATA "LICENSE.txt"
+THIRD_PARTY_NOTICES RCDATA "ThirdPartyNotices.txt"
+HZL_LICENSE RCDATA "MIT.txt"
+
+1 VERSIONINFO
+FILEVERSION 4,1,0,0
+PRODUCTVERSION 4,1,0,0
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404B0"
+        BEGIN
+            VALUE "CompanyName", "小唐"
+            VALUE "FileDescription", "画中历 · 桌面手撕日历"
+            VALUE "Comments", "撕一页老黄历，看节气、圈宜忌、记生辰。"
+            VALUE "InternalName", "xiaotang-hzl"
+            VALUE "LegalCopyright", "Copyright (c) 2026 Renly1994"
+            VALUE "FileVersion", "4.1.0"
+            VALUE "OriginalFilename", "画中历.exe"
+            VALUE "ProductName", "画中历"
+            VALUE "ProductVersion", "4.1.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END
