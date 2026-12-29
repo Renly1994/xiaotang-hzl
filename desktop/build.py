@@ -1,6 +1,7 @@
 """将原生历页、画册与旧版迁移组件编译成独立的 Windows x64 程序。"""
 import hashlib
 import io
+import json
 import os
 from pathlib import Path
 import shutil
@@ -33,12 +34,15 @@ cache = Path(os.environ.get('SS_BUILD_CACHE', Path(os.environ['LOCALAPPDATA']) /
 cache.mkdir(parents=True, exist_ok=True)
 env = os.environ.copy()
 # 便携版使用从源码静态编译的 Skia。普通构建使用上游同一版的预编译库。
-archive = cache / 'skia-0.90.0-x64-pdf-mt.tar.gz'
+archive = cache / 'skia-0.90.0-x64-pdf-static.tar.gz'
 static = archive.is_file() or 'SKIA_SOURCE_DIR' in env or env.get('HZL_STATIC') == '1'
 build_dir = Path(env.get('CARGO_TARGET_DIR', cache / ('target' if static else 'target-md'))).resolve()
+# 将编译时的诊断路径映射到固定目录，避免发行文件夹带本机用户名。
+flags = [f'--remap-path-prefix={Path.home()}=/user', f'--remap-path-prefix={src.parent}=/hzl']
+env['CL'] = (env.get('CL', '') + f' /experimental:deterministic "/pathmap:{Path.home()}=user"').strip()
 if static:
-    env['CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS'] = '-C target-feature=+crt-static'
-    expected = '5c8dd50bfa59a5c0e68305363459aba938118102010968819d8224a96895ec86'
+    flags += ['-C', 'target-feature=+crt-static']
+    expected = 'd5edea814c5df96c91460eb3266456d5455d14bb6297e6f98584de2d7292aeba'
 else:
     archive = cache / 'skia-0.90.0-x64-pdf-md.tar.gz'
     expected = '5d94e52401984b82d6d64b4573d304530c9287e5baa551d26b770007d9168dc9'
@@ -48,10 +52,13 @@ if archive.is_file() and 'SKIA_SOURCE_DIR' not in env:
     if hashlib.sha256(archive.read_bytes()).hexdigest() != expected:
         raise RuntimeError('Skia 库校验失败，请移除后重试：' + str(archive))
     env['SKIA_BINARIES_URL'] = 'file://' + archive.as_posix()
-subprocess.run(['cargo','+stable-'+target,'build','--release','--locked','--target',target,'--target-dir',build_dir,
-                '--manifest-path',src/'ink/Cargo.toml','-j','2'],check=True,env=env)
+env['CARGO_ENCODED_RUSTFLAGS'] = '\x1f'.join(flags)
+events = subprocess.check_output(['cargo','+stable-'+target,'build','--release','--locked','--target',target,
+                                  '--target-dir',build_dir,'--manifest-path',src/'ink/Cargo.toml','-j','2',
+                                  '--message-format=json-render-diagnostics'],env=env,encoding='utf-8')
 rust = build_dir/target/'release'
-skia = max(rust.glob('build/skia-bindings-*/out/skia/skia.lib'),key=lambda f:f.stat().st_mtime).parent
+skia = next(Path(e['out_dir'])/'skia' for e in map(json.loads,events.splitlines())
+            if e['reason']=='build-script-executed' and '#skia-bindings@' in e['package_id'])
 
 
 def native():

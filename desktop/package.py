@@ -15,12 +15,15 @@ def sign(exe):
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import ec, utils
 
+    data = exe.read_bytes()
+    if any(path.encode(encoding) in data for path in (str(Path.home()), Path.home().as_posix())
+           for encoding in ('utf-8', 'utf-16le')):
+        raise ValueError('程序含有本机用户目录，请检查编译路径映射后再签名')
     private = Path(os.environ['LOCALAPPDATA']) / 'Xiaotang/ReleaseSigning/suishi-p256.dpapi'
     key = serialization.load_der_private_key(
         win32crypt.CryptUnprotectData(private.read_bytes(), None, None, None, 1)[1], password=None)
     public = ec.EllipticCurvePublicKey.from_encoded_point(
         ec.SECP256R1(), b'\x04' + bytes.fromhex((src / 'update.pub').read_text()))
-    data = exe.read_bytes()
     algorithm = ec.ECDSA(hashes.SHA256())
     signed = key.sign(data, algorithm)
     public.verify(signed, data, algorithm)
