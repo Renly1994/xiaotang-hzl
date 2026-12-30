@@ -1,0 +1,8 @@
+*.exe
+*.sig
+画中历.html
+__pycache__/
+target/
+发布包/
+更新包/
+node_modules/
