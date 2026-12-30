@@ -122,7 +122,7 @@ with tempfile.TemporaryDirectory() as tmp:
     commands = rf'''@echo off
 call "{vs}\VC\Auxiliary\Build\vcvars64.bat" >nul || exit /b 1
 rc /nologo app.rc || exit /b 1
-cl /nologo /utf-8 /std:c++17 /EHsc {'/MT' if static else '/MD'} /O1 /W4 main.cpp app.res WebView2LoaderStatic.lib "{rust}\suishi_ink.lib" "{skia}\skia.lib" "{skia}\skia-bindings.lib" WindowsApp.lib user32.lib comctl32.lib gdi32.lib ole32.lib oleaut32.lib shlwapi.lib shell32.lib shcore.lib dwmapi.lib dcomp.lib comdlg32.lib crypt32.lib version.lib advapi32.lib bcrypt.lib usp10.lib fontsub.lib ntdll.lib userenv.lib ws2_32.lib dbghelp.lib winmm.lib winhttp.lib /link /MANIFEST:EMBED /MANIFESTINPUT:desktop.manifest /SUBSYSTEM:WINDOWS /STACK:4194304 /OPT:REF /OPT:ICF
+cl /nologo /utf-8 /std:c++20 /EHsc {'/MT' if static else '/MD'} /O1 /W4 main.cpp app.res WebView2LoaderStatic.lib "{rust}\suishi_ink.lib" "{skia}\skia.lib" "{skia}\skia-bindings.lib" WindowsApp.lib user32.lib comctl32.lib gdi32.lib ole32.lib oleaut32.lib shlwapi.lib shell32.lib shcore.lib dwmapi.lib dcomp.lib comdlg32.lib crypt32.lib version.lib advapi32.lib bcrypt.lib usp10.lib fontsub.lib ntdll.lib userenv.lib ws2_32.lib dbghelp.lib winmm.lib winhttp.lib /link /MANIFEST:EMBED /MANIFESTINPUT:desktop.manifest /SUBSYSTEM:WINDOWS /STACK:4194304 /OPT:REF /OPT:ICF
 '''
     (folder / 'build.cmd').write_text(commands, encoding='mbcs')
     subprocess.run(['cmd.exe', '/d', '/c', 'build.cmd'], cwd=folder, check=True)
