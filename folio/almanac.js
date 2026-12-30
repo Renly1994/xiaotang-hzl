@@ -513,7 +513,7 @@
       if(d.festival)entries.push(d);
     }
     const tiles=entries.map(d=>'<button data-date="'+d.ymd+'"><b>'+d.festival.name+'</b><small>'+d.m+'月'+d.d+'日</small></button>').join('');
-    panel('festivalList','岁时节日',pager(y+' 年',y===1901,y===2100)+'<div id="festivals">'+tiles+'</div>',
+    panel('festivalList','传统节日',pager(y+' 年',y===1901,y===2100)+'<div id="festivals">'+tiles+'</div>',
       '<button id="showTerms">二十四节气</button><button id="goToday">回到今日</button>');
     $('backward').onclick=()=>festivalList(y-1);$('forward').onclick=()=>festivalList(y+1);
     $('chooseYear').onclick=()=>years(y,1,festivalList);
@@ -531,7 +531,7 @@
       grid+=`<button data-date="${q.ymd}" aria-pressed="${q.ymd===day.ymd}" class="${q.ymd===day.ymd?'selected':''}" title="${q.caption||q.ymd}">${i}${q.dot?'<i class="calendarDot"></i>':''}${q.holiday?'<i class="calendarFlag">'+(q.holiday.work?'班':'休')+'</i>':''}<small class="${tag?'special':''}">${tag||(q.lunar.lunarDay===1?q.lunar.monthStr:q.lunar.dayStr)}</small></button>`;
     }
     panel('picker','月历',pager(y+' 年 '+m+' 月',y===1901&&m===1,y===2100&&m===12)+`<div class="grid" id="grid">${grid}</div><div class="monthVerse">${(y===day.y&&m===day.m&&DayBook.holidayText(day.ymd))||press.poems[m-1].join("　")}</div>`,
-      '<button id="showTerms">节气</button><button id="festive">岁时节日</button><button id="goToday">今日</button>');
+      '<button id="showTerms">节气</button><button id="festive">传统节日</button><button id="goToday">今日</button>');
     $('chooseYear').onclick=()=>years(y,m,calendar);
     $('festive').onclick=()=>festivalList(y);
     $('backward').onclick=()=>calendar(m===1?y-1:y,m===1?12:m-1);
@@ -555,7 +555,7 @@
       }
     }
     panel('terms','二十四节气',pager(y+' 年',y===1901,y===2100)+`<div id="termList" class="termList">${html}</div>`,
-      '<button id="readTerm">当日物候</button><button id="festive">岁时节日</button><button id="goToday">今日</button>');
+      '<button id="readTerm">当日物候</button><button id="festive">传统节日</button><button id="goToday">今日</button>');
     $('chooseYear').onclick=()=>years(y,1,terms);$('festive').onclick=()=>festivalList(y);
     $('backward').onclick=()=>terms(y-1);$('forward').onclick=()=>terms(y+1);
     $('goToday').onclick=today;$('readTerm').onclick=phenology;
@@ -679,7 +679,7 @@
     else{const a=document.createElement('a');a.download=name;a.href=data;a.click()}
   }
   function card(){
-    panel('print','岁时日签',`<div id="cardTools">
+    panel('print','画中日签',`<div id="cardTools">
       <div><button>方笺 3∶4</button><button>长笺 9∶16</button><button>对开横版</button></div>
       <canvas id="preview"></canvas><output id="printSize"></output>
       <label>题字<input id="motto" maxlength="20" autocomplete="off"></label>

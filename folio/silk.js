@@ -44,10 +44,10 @@ const Silk=(()=>{
     c.scale(k,k);c.rotate(.012);c.globalAlpha=.56;
     const red='#8c2719';
     Cut.box(c,-10,0,20,35,1.4,null,red,1.4);
-    Cut.path(c,'M-7 3V8H7V3 M0 2V7 M3 5H6 M-7 16V11H7 M-4 14H-1V17 M1 9Q1 15 7 17 M7 13L2 17 M-7 20H-2V32H-7Z M-7 26H-2 M1 22H7 M4 19V25 M0 25H8 M0 28H8 M6 25V32H3 M1 30V32',null,red,1.2);
+    Cut.type(c,'画',0,10,'bold 15px '+Cut.kai,red);Cut.type(c,'中',0,26,'bold 15px '+Cut.kai,red);
     c.translate(.5,44);c.rotate(-.032);
     Cut.box(c,-10,0,20,20,1.7,null,red,1.3);
-    Cut.path(c,'M0 2V5 M-7 9V5H7V9 M-8 11H8 M-1 7Q-2 10-5 13L6 17 M4 10Q3 17-7 17',null,red,1.45);
+    Cut.type(c,'历',0,11,'bold 15px '+Cut.kai,red);
     c.restore();
   }
   function paper(c,img,small,verse){

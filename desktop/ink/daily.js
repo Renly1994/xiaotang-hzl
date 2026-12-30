@@ -262,7 +262,7 @@ function monthPage(c,x,y){
   const note=DayBook.notesFor(book.notes,day)[0];
   words(c,note?DayBook.label(note)+' · '+note.text:'朱点为圈记或随记，休与班按当年安排',220,531,16,note?red:green,375);
   line(c,23,554,417,554,green,1.1);
-  for(const [id,v,x] of [['notes','一日一记',91],['festivalList','岁时节日',226],['today','今日',362]])words(c,v,x,581,19,action(id));
+  for(const [id,v,x] of [['notes','一日一记',91],['festivalList','传统节日',226],['today','今日',362]])words(c,v,x,581,19,action(id));
   c.restore();
 }
 // 月历的方向键按周、按日移动，回车才确定日期。

@@ -1,7 +1,7 @@
-/发布包/
+发布包/
 /画中历.exe
-/画中历.html
-/更新包/
+画中历.html
+更新包/
 **/target/
 __pycache__/
 *.pyc
@@ -31,3 +31,4 @@ window.dat
 /folio/art/pay_*.webp
 /folio/art/recent.webp
 /folio/art/wall.webp
+node_modules/

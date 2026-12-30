@@ -42,7 +42,7 @@ function yearLeaf(c){
 }
 function annualLeaf(c){
   const {name}=pane,yr=pane.year??=day.y,terms=name==='terms';
-  heading(c,terms?'二十四节气':'岁时节日');
+  heading(c,terms?'二十四节气':'传统节日');
   turnIndex(c,yr+' 年',yr>1901?()=>openLeaf(name,{year:yr-1}):null,yr<2100?()=>openLeaf(name,{year:yr+1}):null,
     ()=>openLeaf('years',{year:yr,month:day.m,after:name}));
   if(!pane.list){
@@ -68,7 +68,7 @@ function annualLeaf(c){
     hit('year'+i,x,y,w-1,h-1,()=>visit(t.ymd));
   });
   foot(c,[terms?'当日物候':'二十四节气',()=>openLeaf(terms?'phenology':'terms',{year:yr})],
-    [terms?'岁时节日':'月历',()=>terms?openLeaf('festivalList',{year:yr}):navigate('picker')],['今日',()=>visit(now.date),'accent']);
+    [terms?'传统节日':'月历',()=>terms?openLeaf('festivalList',{year:yr}):navigate('picker')],['今日',()=>visit(now.date),'accent']);
 }
 function folkLeaf(c){
   if(pane.name==='methods'){
