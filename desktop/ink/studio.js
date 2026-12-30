@@ -379,7 +379,7 @@ function startStudio(){
       ['返回相馆',()=>sectionTo('main')],[m.id===book.active?'保存':m.id?'选用此册':'新建并选用',()=>use(),'primary']);
   }
   function draw(c){
-    const title=({main:'照相馆',fine:'精细调整',themes:'四时画册',import:'选图指南',year:'岁时年历',samples:'样片册',moves:'分层动作',albums:'我的相册'})[section];
+    const title=({main:'照相馆',fine:'精细调整',themes:'四时画册',import:'选图指南',year:'画中年历',samples:'样片册',moves:'分层动作',albums:'我的相册'})[section];
     heading(c,title,section==='main'?()=>navigate('home'):()=>sectionTo('main'),section==='main'?'回正面':'回相馆');
     if(section==='main')main(c);
     if(section==='fine')fine(c);

@@ -104,7 +104,7 @@ class Ink{
   roundRect(x,y,w,h,r){_command(this.paper,14,x,y,w,h,r)}
   ellipse(x,y,rx,ry,angle,start,end,anti=false){_command(this.paper,15,x,y,rx,ry,angle,start,end,+anti)}
   arc(x,y,r,...a){this.ellipse(x,y,r,r,0,...a)}
-  clip(p){if(p)_svg(this.paper,p.data,true);else _command(this.paper,16)}
+  clip(p){if(p?.data)_svg(this.paper,p.data,true);else _command(this.paper,16)}
   setLineDash(values){this.dashed=values.length>0}
   brush(color,width=0){
     _style(this.paper,color,this.globalCompositeOperation,this.filter,this.globalAlpha,width,+(this.lineCap==='round'),+(this.lineJoin==='round'),+this.dashed);

@@ -293,7 +293,7 @@ function createPress(){
     }
     if(index>=0)text(c,verse.split('').join(' '),290,579,23,kai,col,700,323);
     else{
-      seal(c,'岁时',55,578,31,carmine);
+      seal(c,'画中历',55,578,31,carmine);
       text(c,name,290,580,30,brush,name.startsWith('忌')?'#333a3b':col,700,326);
     }
     paperGrain(c,8,8,564,600,.82);c.restore();

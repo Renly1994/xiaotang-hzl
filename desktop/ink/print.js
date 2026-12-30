@@ -29,7 +29,7 @@ function printLeaf(c){
       }else art.draw(p,wide,false);
     },f,pane.verse,preview);
   }
-  heading(c,'岁时日签');
+  heading(c,'画中日签');
   group(c,'shape',['方笺  3∶4','长笺  9∶16','对开横版'],f,94,i=>pane.format=i,26,388,'selected',17);
   if(pane.cacheKey!==cacheKey){
     pane.preview=render(true);pane.cacheKey=cacheKey;effects.gc=true;

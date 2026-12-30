@@ -199,6 +199,17 @@ const PetLayers=(()=>{
     face.fillStyle=g;face.fillRect(-8,-8,16,16);
     return face.canvas;
   }
+  // 逆时针的椭圆，四段曲线拼成。
+  function hole(c,x,y,rx,ry,angle){
+    const k=.5523,co=Math.cos(angle),si=Math.sin(angle);
+    const at=(u,v)=>[x+u*rx*co-v*ry*si,y+u*rx*si+v*ry*co];
+    c.moveTo(...at(1,0));
+    c.bezierCurveTo(...at(1,-k),...at(k,-1),...at(0,-1));
+    c.bezierCurveTo(...at(-k,-1),...at(-1,-k),...at(-1,0));
+    c.bezierCurveTo(...at(-1,k),...at(-k,1),...at(0,1));
+    c.bezierCurveTo(...at(k,1),...at(1,k),...at(1,0));
+    c.closePath();
+  }
   // 眼睑由上下合拢，眨眼只取双眼的区域。点按时才连同嘴角一起笑。
   function expression(c,face,r,closed,blink){
     c.save();
@@ -211,13 +222,11 @@ const PetLayers=(()=>{
       }
       c.clip();
     }
+    // 眼孔与外框反向走线，按默认的非零规则镂空。桌面版的画布没有 evenodd。
     c.beginPath();c.rect(0,0,550,532);
     const open=1-closed;
-    if(open>.01)for(const [x,y] of eyes){
-      c.moveTo(r.x+x*r.w,r.y+y*r.h);
-      c.ellipse(r.x+x*r.w,r.y+y*r.h,.047*r.w*Math.sqrt(open),.029*r.h*open,-.26,0,Math.PI*2);
-    }
-    c.clip('evenodd');
+    if(open>.01)for(const [x,y] of eyes)hole(c,r.x+x*r.w,r.y+y*r.h,.047*r.w*Math.sqrt(open),.029*r.h*open,-.26);
+    c.clip();
     c.globalAlpha=clamp(2.2*closed);
     c.drawImage(face,0,0,550,532);
     c.restore();
